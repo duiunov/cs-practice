@@ -1,0 +1,84 @@
+{
+  "$defs": {
+    "KeyboardItem": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "enum": [
+            "office",
+            "compact",
+            "gaming"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "ru",
+            "en",
+            "ru_en"
+          ],
+          "title": "Layout",
+          "type": "string"
+        },
+        "color": {
+          "enum": [
+            "black",
+            "white",
+            "gray"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "connection": {
+          "enum": [
+            "wired",
+            "wireless"
+          ],
+          "title": "Connection",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "layout",
+        "color",
+        "connection"
+      ],
+      "title": "KeyboardItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "items": {
+        "$ref": "#/$defs/KeyboardItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "needs_clarification": {
+      "title": "Needs Clarification",
+      "type": "boolean"
+    },
+    "clarification_question": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Clarification Question"
+    }
+  },
+  "required": [
+    "items",
+    "needs_clarification",
+    "clarification_question"
+  ],
+  "title": "OrderExtraction",
+  "type": "object"
+}
